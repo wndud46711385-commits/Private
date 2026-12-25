@@ -54,19 +54,14 @@ jobs:
           package com.dungjju.admin;
 
           import android.app.Activity;
-          import android.content.Intent;
-          import android.net.Uri;
           import android.os.Bundle;
           import android.webkit.WebChromeClient;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
-          import android.widget.Button;
           import android.widget.LinearLayout;
-          import android.widget.Toast;
 
           public class MainActivity extends Activity {
               static final String ADMIN = "https://script.google.com/macros/s/AKfycbxzVBH5bHQnRWEAlFf_i2Hn7Z2tZw7gcGb4B9vYBdT7kdEoTPIh88as3mTHWOLyBi5a/exec?page=admin";
-              static final String SHEET = "https://docs.google.com/spreadsheets/d/16_VDvAWR-cyn5HU95ZTs-Pd-IF-JwbmjoYz9IZFPj_Q/edit?gid=1860716281#gid=1860716281";
               WebView web;
 
               @Override
@@ -76,16 +71,6 @@ jobs:
                   root.setOrientation(LinearLayout.VERTICAL);
                   root.setFitsSystemWindows(true);
 
-                  LinearLayout bar = new LinearLayout(this);
-                  Button admin = new Button(this);
-                  admin.setText("관리자");
-                  admin.setOnClickListener(v -> web.loadUrl(ADMIN));
-                  Button sheet = new Button(this);
-                  sheet.setText("스프레드시트");
-                  sheet.setOnClickListener(v -> openSheet());
-                  bar.addView(admin, new LinearLayout.LayoutParams(0, -2, 1));
-                  bar.addView(sheet, new LinearLayout.LayoutParams(0, -2, 1));
-
                   web = new WebView(this);
                   web.getSettings().setJavaScriptEnabled(true);
                   web.getSettings().setDomStorageEnabled(true);
@@ -94,29 +79,9 @@ jobs:
                   web.setWebViewClient(new WebViewClient());
                   web.setWebChromeClient(new WebChromeClient());
 
-                  root.addView(bar);
                   root.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
                   setContentView(root);
                   web.loadUrl(ADMIN);
-              }
-
-              // 구글 로그인이 필요한 시트는 앱 위에 뜨는 Chrome 탭으로 연다
-              private void openSheet() {
-                  Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SHEET));
-                  Bundle extras = new Bundle();
-                  extras.putBinder("android.support.customtabs.extra.SESSION", null);
-                  i.putExtras(extras);
-                  i.setPackage("com.android.chrome");
-                  try {
-                      startActivity(i);
-                  } catch (Exception e) {
-                      i.setPackage(null);
-                      try {
-                          startActivity(i);
-                      } catch (Exception e2) {
-                          Toast.makeText(this, "열 수 있는 앱이 없어요", Toast.LENGTH_SHORT).show();
-                      }
-                  }
               }
 
               @Override
